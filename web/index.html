@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sealed Closest Second Wins — Fhenix CoFHE</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  label { display: block; margin-top: 1rem; font-weight: 600; }
+  input, select { width: 100%; padding: .5rem; margin-top: .25rem; box-sizing: border-box; }
+  button { margin: .5rem .5rem 0 0; padding: .6rem 1rem; cursor: pointer; }
+  #log { background: #111; color: #ddd; padding: 1rem; white-space: pre-wrap; word-break: break-all; min-height: 6rem; }
+  .note { background: #fff8e1; border: 1px solid #e0c36a; padding: 1rem; }
+</style>
+</head>
+<body>
+<h1>Sealed Closest Second Wins</h1>
+<p>Guess a time of day. Your guess is <strong>encrypted in your browser</strong> with
+Fhenix CoFHE before it touches the chain. The secret target is an encrypted random
+value nobody knows — not even the round creator. The contract compares encrypted
+distances and only the winner (and a tie flag) is ever revealed. Losing guesses
+stay sealed forever.</p>
+
+<div class="note">
+<strong>Honest privacy notes.</strong> This runs on Arbitrum Sepolia testnet only;
+the app refuses mainnet. Your wallet address, bid amount and timing are public —
+only encrypted values (guesses, target, distances) are hidden. This is
+confidentiality, not anonymity. Decryption today runs through Fhenix's
+Teecryptor TEE, and the contract verifies its signature before paying out.
+</div>
+
+<button id="connect">Connect wallet (Arbitrum Sepolia)</button>
+
+<label>Contract address
+  <input id="contract" placeholder="0x… (from deployment.json)" />
+</label>
+
+<label>Mode
+  <select id="mode">
+    <option value="0">Duel (2 players)</option>
+    <option value="1">Open (up to max players)</option>
+  </select>
+</label>
+<label>Max players (Open mode, 3–10)
+  <input id="maxPlayers" type="number" value="5" min="3" max="10" />
+</label>
+<button id="create">Create round</button>
+
+<label>Round ID
+  <input id="round" type="number" min="1" />
+</label>
+<label>Your sealed guess (HH:MM:SS)
+  <input id="guess" type="time" step="1" value="12:00:00" />
+</label>
+<label>Bid (test ETH, min 0.001, amount is public)
+  <input id="bid" type="number" step="0.001" min="0.001" value="0.001" />
+</label>
+<button id="join">Join with encrypted guess</button>
+<button id="tieGuess">Submit tie-breaker guess (no bid)</button>
+<button id="close">Close leg</button>
+<button id="settle">Reveal winner + settle</button>
+<button id="withdraw">Withdraw winnings/refund</button>
+<button id="myGuess">Decrypt my own guess</button>
+<button id="refresh">Refresh status</button>
+
+<p id="status"></p>
+<pre id="log"></pre>
+<p>Built by Joshua.</p>
+<script src="./main.js"></script>
+</body>
+</html>
