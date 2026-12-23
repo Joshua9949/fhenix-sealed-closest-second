@@ -1,0 +1,8 @@
+{
+  "network": "arbitrum-sepolia",
+  "chainId": 421614,
+  "contract": "0x10336BFdc39D93723DEDdfc5e76FD8E3cAF5E9BF",
+  "deployTx": "0x7fd56385b02b104dae1423f78085ea5616fb61a3c533ec87a2e427f9ef91ca54",
+  "deployer": "0xE5B9dfA1505dbC77f42ee84D6b630546e7DB3fe5",
+  "deployedAt": "2026-12-23T13:33:20.706Z"
+}

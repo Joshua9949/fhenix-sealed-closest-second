@@ -1,0 +1,32 @@
+{
+  "name": "fhenix-sealed-closest-second",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sealed Closest Second Wins — confidential time-guessing game on Fhenix CoFHE (Arbitrum Sepolia rehearsal). Built by Joshua.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:arb-sepolia": "hardhat run scripts/deploy.ts --network arb-sepolia",
+    "play:arb-sepolia": "hardhat run scripts/play-duel.ts --network arb-sepolia",
+    "web:build": "node scripts/build-web.mjs"
+  },
+  "devDependencies": {
+    "@cofhe/hardhat-plugin": "1.0.1",
+    "@cofhe/sdk": "1.0.1",
+    "@fhenixprotocol/cofhe-contracts": "1.0.0",
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "@openzeppelin/contracts": "^5.0.0",
+    "@openzeppelin/contracts-upgradeable": "^5.0.0",
+    "@types/chai": "^4.2.0",
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^22.0.0",
+    "chai": "^4.4.1",
+    "dotenv": "^16.4.7",
+    "esbuild": "^0.24.0",
+    "ethers": "^6.13.0",
+    "hardhat": "^2.22.19",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0",
+    "viem": "2.38.6"
+  }
+}
